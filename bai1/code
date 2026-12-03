@@ -1,0 +1,53 @@
+using System.ComponentModel;
+
+namespace QuanLyThietBiVaKho
+{
+    public class Device : INotifyPropertyChanged
+    {
+        private string _deviceId;
+        private string _deviceName;
+        private string _category;
+        private decimal _price;
+        private int _quantity;
+
+        public string DeviceId
+        {
+            get { return _deviceId; }
+            set { _deviceId = value; OnPropertyChanged("DeviceId"); }
+        }
+
+        public string DeviceName
+        {
+            get { return _deviceName; }
+            set { _deviceName = value; OnPropertyChanged("DeviceName"); }
+        }
+
+        public string Category
+        {
+            get { return _category; }
+            set { _category = value; OnPropertyChanged("Category"); }
+        }
+
+        public decimal Price
+        {
+            get { return _price; }
+            set { _price = value; OnPropertyChanged("Price"); }
+        }
+
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; OnPropertyChanged("Quantity"); }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+}
