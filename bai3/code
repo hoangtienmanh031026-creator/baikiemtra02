@@ -1,0 +1,81 @@
+using System;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace QuanLyThietBiVaKho
+{
+    public partial class frmMain : Form
+    {
+        public frmMain(string username = "Admin")
+        {
+            InitializeComponent();
+            lblCurrentUser.Text = "Người dùng đang đăng nhập: " + username;
+        }
+
+        public void SetLoadingProgress(bool isLoading)
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action<bool>(SetLoadingProgress), isLoading);
+                return;
+            }
+            progressBarMain.Visible = isLoading;
+        }
+
+        // Scenario A: Điều hướng MDI - kiểm tra Form con đã mở chưa
+        private void OpenChildForm<T>() where T : Form, new()
+        {
+            T existing = this.MdiChildren.OfType<T>().FirstOrDefault();
+            if (existing != null)
+            {
+                existing.Activate();
+            }
+            else
+            {
+                T child = new T();
+                child.MdiParent = this;
+                child.Show();
+            }
+        }
+
+        private void menuQuanLySanPham_Click(object sender, EventArgs e)
+        {
+            OpenChildForm<frmDeviceManager>();
+        }
+
+        private void menuQuanLyNhapXuat_Click(object sender, EventArgs e)
+        {
+            OpenChildForm<frmInventoryManager>();
+        }
+
+        private void menuThongKeDoanhThu_Click(object sender, EventArgs e)
+        {
+            OpenChildForm<frmAsyncReport>();
+        }
+
+        private void menuCascade_Click(object sender, EventArgs e)
+        {
+            this.LayoutMdi(MdiLayout.Cascade);
+        }
+
+        private void menuTileHorizontal_Click(object sender, EventArgs e)
+        {
+            this.LayoutMdi(MdiLayout.TileHorizontal);
+        }
+
+        private void menuTileVertical_Click(object sender, EventArgs e)
+        {
+            this.LayoutMdi(MdiLayout.TileVertical);
+        }
+
+        private void menuDangXuat_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Đã đăng xuất phiên làm việc!", "Hệ thống");
+        }
+
+        private void menuThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}
